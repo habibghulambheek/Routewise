@@ -1,0 +1,88 @@
+{
+  "split_sizes": {
+    "train": 240,
+    "val": 80,
+    "test": 80
+  },
+  "baselines_test": {
+    "always_local_acc": 0.6375,
+    "always_cloud_acc": 0.9375,
+    "oracle_ceiling_acc": 0.9625
+  },
+  "stage1_test": {
+    "roc_auc": 0.6755,
+    "brier": 0.2155,
+    "ece": 0.0746,
+    "curve": [
+      {
+        "escalation_rate": 0.2,
+        "router_acc": 0.7125,
+        "random_acc": 0.6974,
+        "gain_over_random": 0.0151
+      },
+      {
+        "escalation_rate": 0.35,
+        "router_acc": 0.775,
+        "random_acc": 0.7458,
+        "gain_over_random": 0.0292
+      },
+      {
+        "escalation_rate": 0.5,
+        "router_acc": 0.8375,
+        "random_acc": 0.7886,
+        "gain_over_random": 0.0489
+      }
+    ]
+  },
+  "stage2_test": {
+    "roc_auc": 0.6464,
+    "brier": 0.2128,
+    "ece": 0.0381,
+    "curve": [
+      {
+        "escalation_rate": 0.2,
+        "router_acc": 0.725,
+        "random_acc": 0.6974,
+        "gain_over_random": 0.0276
+      },
+      {
+        "escalation_rate": 0.35,
+        "router_acc": 0.75,
+        "random_acc": 0.7458,
+        "gain_over_random": 0.0042
+      },
+      {
+        "escalation_rate": 0.5,
+        "router_acc": 0.85,
+        "random_acc": 0.7886,
+        "gain_over_random": 0.0614
+      }
+    ]
+  },
+  "heuristic_test": {
+    "curve": [
+      {
+        "escalation_rate": 0.2,
+        "router_acc": 0.7125,
+        "random_acc": 0.6974,
+        "gain_over_random": 0.0151
+      },
+      {
+        "escalation_rate": 0.35,
+        "router_acc": 0.7875,
+        "random_acc": 0.7458,
+        "gain_over_random": 0.0417
+      },
+      {
+        "escalation_rate": 0.5,
+        "router_acc": 0.85,
+        "random_acc": 0.7886,
+        "gain_over_random": 0.0614
+      }
+    ]
+  },
+  "default_thresholds": {
+    "tau_stage1": 0.571,
+    "tau_stage2": 0.5776
+  }
+}

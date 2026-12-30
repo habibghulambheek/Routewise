@@ -42,6 +42,8 @@ def call_cloud_with_retry(
         limiter.record_response(resp)
         if resp.error_type != ErrorType.RATE_LIMIT or attempt == max_retries:
             return resp
+        if (resp.rate_limit_reset_seconds or 0.0) > 60.0 or "per day" in (resp.error_message or "").lower():
+            return resp
         wait_s = min(60.0, (resp.rate_limit_reset_seconds or 15.0) + 1.0)
         print(f"  [429] Rate limited on {req.request_id}; sleeping {wait_s:.1f}s...")
         time.sleep(wait_s)
@@ -54,6 +56,12 @@ def main() -> None:
     parser.add_argument("--prompts", default="artifacts/benchmark_prompts.jsonl")
     parser.add_argument("--output", default="artifacts/benchmark_traces.jsonl")
     parser.add_argument("--cloud-delay", type=float, default=2.5, help="Seconds between cloud calls")
+    parser.add_argument(
+        "--cloud-max-tokens",
+        type=int,
+        default=2048,
+        help="max_tokens for cloud requests (higher for reasoning models)",
+    )
     parser.add_argument("--limit", type=int, default=0, help="Optional cap for quick test runs")
     args = parser.parse_args()
 
@@ -72,7 +80,7 @@ def main() -> None:
 
     groq_client = create_groq_client(
         api_key=groq_key,
-        model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     )
     limiter = SlidingWindowRateLimiter()
 
@@ -112,7 +120,7 @@ def main() -> None:
                 run_id="offline_sweep_v1",
                 prompt=item["prompt"],
                 expected_format=expected_fmt,
-                max_tokens=512,
+                max_tokens=args.cloud_max_tokens,
                 temperature=0.0,
             )
             cloud_resp = call_cloud_with_retry(groq_client, limiter, req_cloud)
