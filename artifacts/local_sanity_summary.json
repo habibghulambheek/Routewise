@@ -1,0 +1,34 @@
+{
+  "run_id": "local_sanity",
+  "policy": "calibrated_hybrid",
+  "n_prompts": 5,
+  "live_accuracy": 0.8,
+  "offline_always_local_acc": 0.6,
+  "offline_always_cloud_acc": 0.8,
+  "cloud_calls": 2,
+  "cloud_calls_saved_pct": 60.0,
+  "route_counts": {
+    "local_hit": 3,
+    "direct_cloud": 2
+  },
+  "overall_latency": {
+    "count": 5,
+    "p50_ms": 3807.5,
+    "p95_ms": 10760.9,
+    "mean_ms": 5810.2
+  },
+  "latency_by_route": {
+    "direct_cloud": {
+      "count": 2,
+      "p50_ms": 2166.0,
+      "p95_ms": 2271.5,
+      "mean_ms": 2166.0
+    },
+    "local_hit": {
+      "count": 3,
+      "p50_ms": 9947.2,
+      "p95_ms": 10862.7,
+      "mean_ms": 8239.7
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "local_replay_v1",
+  "policy": "calibrated_hybrid",
+  "n_prompts": 80,
+  "live_accuracy": 0.825,
+  "offline_always_local_acc": 0.6375,
+  "offline_always_cloud_acc": 0.9375,
+  "cloud_calls": 32,
+  "cloud_calls_saved_pct": 60.0,
+  "route_counts": {
+    "local_hit": 48,
+    "direct_cloud": 17,
+    "local_then_cloud": 15
+  },
+  "overall_latency": {
+    "count": 80,
+    "p50_ms": 8890.4,
+    "p95_ms": 28700.3,
+    "mean_ms": 11939.4
+  },
+  "latency_by_route": {
+    "direct_cloud": {
+      "count": 17,
+      "p50_ms": 2152.2,
+      "p95_ms": 3155.4,
+      "mean_ms": 2301.6
+    },
+    "local_hit": {
+      "count": 48,
+      "p50_ms": 11789.0,
+      "p95_ms": 28892.1,
+      "mean_ms": 14688.0
+    },
+    "local_then_cloud": {
+      "count": 15,
+      "p50_ms": 9470.0,
+      "p95_ms": 30760.0,
+      "mean_ms": 14066.5
+    }
+  }
+}

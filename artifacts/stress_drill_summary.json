@@ -1,0 +1,41 @@
+{
+  "run_id": "stress_drill_rpm3",
+  "policy": "calibrated_hybrid",
+  "n_prompts": 15,
+  "live_accuracy": 0.7333,
+  "offline_always_local_acc": 0.6667,
+  "offline_always_cloud_acc": 0.8667,
+  "cloud_calls": 4,
+  "cloud_calls_saved_pct": 73.33,
+  "route_counts": {
+    "local_hit": 11,
+    "direct_cloud": 2,
+    "local_then_cloud": 2
+  },
+  "overall_latency": {
+    "count": 15,
+    "p50_ms": 8246.4,
+    "p95_ms": 33932.9,
+    "mean_ms": 14513.3
+  },
+  "latency_by_route": {
+    "direct_cloud": {
+      "count": 2,
+      "p50_ms": 3226.8,
+      "p95_ms": 3285.2,
+      "mean_ms": 3226.8
+    },
+    "local_hit": {
+      "count": 11,
+      "p50_ms": 9030.7,
+      "p95_ms": 35014.9,
+      "mean_ms": 16521.8
+    },
+    "local_then_cloud": {
+      "count": 2,
+      "p50_ms": 14753.2,
+      "p95_ms": 20609.3,
+      "mean_ms": 14753.2
+    }
+  }
+}
